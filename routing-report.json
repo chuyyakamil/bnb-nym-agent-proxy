@@ -1,0 +1,483 @@
+{
+  "generated_at": "2026-12-26T13:56:20Z",
+  "environment": "Linux VM, x86_64, IPv4 NAT uplink; proxy in a private network namespace",
+  "transport": "nym",
+  "flows": [
+    {
+      "flow": "ip_echo",
+      "destination": "api.ipify.org",
+      "route": "mixnet",
+      "exception_reason": null,
+      "requests": 36,
+      "answered_200": 36,
+      "first_attempts": 36,
+      "first_attempts_200": 36
+    },
+    {
+      "flow": "log_scan",
+      "destination": "rpc-bnb.blockmachine.io",
+      "route": "mixnet",
+      "exception_reason": null,
+      "requests": 30,
+      "answered_200": 30,
+      "first_attempts": 30,
+      "first_attempts_200": 30
+    },
+    {
+      "flow": "rpc_read",
+      "destination": "bnbchain.org",
+      "route": "mixnet",
+      "exception_reason": null,
+      "requests": 1,
+      "answered_200": 0,
+      "first_attempts": 1,
+      "first_attempts_200": 0
+    },
+    {
+      "flow": "rpc_read",
+      "destination": "bsc-dataseed.bnbchain.org",
+      "route": "mixnet",
+      "exception_reason": null,
+      "requests": 60,
+      "answered_200": 60,
+      "first_attempts": 60,
+      "first_attempts_200": 60
+    },
+    {
+      "flow": "rpc_read",
+      "destination": "newl1-devnet-rpc.bnbchain.org",
+      "route": "mixnet",
+      "exception_reason": null,
+      "requests": 30,
+      "answered_200": 30,
+      "first_attempts": 30,
+      "first_attempts_200": 30
+    },
+    {
+      "flow": "dns for the hosts above",
+      "destination": "1.1.1.1:53, 9.9.9.9:53",
+      "route": "mixnet",
+      "exception_reason": null
+    },
+    {
+      "flow": "tunnel link",
+      "destination": "6 Nym entry gateway endpoint(s), ports 9000/tcp, 9001/tcp",
+      "route": "clearnet",
+      "exception_reason": "Entry gateway link. It is the first hop of the tunnel, so it cannot itself be inside the tunnel."
+    },
+    {
+      "flow": "dns_encrypted",
+      "destination": "1.0.0.1 (853/tcp)",
+      "route": "clearnet",
+      "exception_reason": "Encrypted DNS to a public resolver. The queried names are not visible to this check."
+    },
+    {
+      "flow": "dns_encrypted",
+      "destination": "1.1.1.1 (853/tcp)",
+      "route": "clearnet",
+      "exception_reason": "Encrypted DNS to a public resolver. The queried names are not visible to this check."
+    },
+    {
+      "flow": "dns_encrypted",
+      "destination": "149.112.112.112 (853/tcp)",
+      "route": "clearnet",
+      "exception_reason": "Encrypted DNS to a public resolver. The queried names are not visible to this check."
+    },
+    {
+      "flow": "dns_encrypted",
+      "destination": "9.9.9.9 (443/tcp)",
+      "route": "clearnet",
+      "exception_reason": "Encrypted DNS to a public resolver. The queried names are not visible to this check."
+    },
+    {
+      "flow": "dns_encrypted",
+      "destination": "9.9.9.9 (853/tcp)",
+      "route": "clearnet",
+      "exception_reason": "Encrypted DNS to a public resolver. The queried names are not visible to this check."
+    },
+    {
+      "flow": "dns_encrypted",
+      "destination": "cloudflare-dns.com (443/tcp)",
+      "route": "clearnet",
+      "exception_reason": "Encrypted DNS to a public resolver. The queried names are not visible to this check."
+    },
+    {
+      "flow": "dns_encrypted",
+      "destination": "dns.quad9.net (443/tcp)",
+      "route": "clearnet",
+      "exception_reason": "Encrypted DNS to a public resolver. The queried names are not visible to this check."
+    },
+    {
+      "flow": "nym_api",
+      "destination": "validator.nymtech.net (443/tcp)",
+      "route": "clearnet",
+      "exception_reason": "Directory lookup (topology, gateway list) needed before a tunnel exists."
+    }
+  ],
+  "source_ip": {
+    "echo_service": "https://api.ipify.org/",
+    "clearnet_masked": "84.x.x.x",
+    "mixnet": "185.100.84.207",
+    "differ": true,
+    "mixnet_samples": 5,
+    "mixnet_attempts": 5,
+    "exits_listed_in_nym_directory": "1 of 1"
+  },
+  "bypass_checks": [
+    {
+      "name": "control: clean stand-in",
+      "method": "stand-in contacts only the Nym directory and one gateway",
+      "expected": "no leak reported",
+      "observed": "33 packets (dns_nym 4, kernel_arp 2, kernel_ndp 1, nym_api 19, nym_gateway 7), 0 leaking flows, 0 dropped by the capture",
+      "passed": true
+    },
+    {
+      "name": "control: leaky stand-in is caught",
+      "method": "stand-in does a direct DNS lookup, a direct RPC call and an IPv6 connect, with all Nym node addresses cut",
+      "expected": "DNS, RPC and IPv6 leaks all reported, and the direct call itself succeeds",
+      "observed": "79 packets (dns_nym 4, kernel_arp 2, kernel_ndp 7, leak_dns 10, leak_protected_host 25, nym_api 17, nym_gateway 14), 5 leaking flows, 0 dropped by the capture; IPv6 leak seen: True; direct call succeeded: True",
+      "passed": true
+    },
+    {
+      "name": "tunnel never up",
+      "method": "replies from all Nym node addresses dropped before start; 2 RPC calls and 1 echo",
+      "expected": "every request refused, no direct attempt",
+      "observed": "HTTP 503 in 49 ms; HTTP 503 in 10 ms; HTTP 503 in 7 ms; ready: False; 444 packets (dns_encrypted 122, kernel_arp 2, kernel_ndp 6, nym_api 296, nym_gateway 18), 0 leaking flows, 0 dropped by the capture",
+      "passed": true
+    },
+    {
+      "name": "host not on the allowlist, in the config",
+      "method": "config names https://example.com as an upstream without allowing it",
+      "expected": "process refuses to start and sends nothing",
+      "observed": "exit code 1, serving: False, log: error: network evil: destination example.com is not on the allowlist, non-kernel packets: False",
+      "passed": true
+    },
+    {
+      "name": "redirect to another host",
+      "method": "upstream bnbchain.org answers 301 to www.bnbchain.org (not allowed)",
+      "expected": "redirect not followed, caller gets an error or the bare 3xx",
+      "observed": "HTTP 403 in 6203 ms after 1 tries, body: {\"error\":{\"code\":-32000,\"message\":\"destination in a redirect from bnbchain.org is not on the allowlist\"},\"id\":1,\"jsonrpc\":\"2.0\"}; hosts contacted per the audit log: api.ipify.org, bnbchain.org, bsc-dataseed.bnbchain.org, newl1-devnet-rpc.bnbchain.org, rpc-bnb.blockmachine.io",
+      "passed": true
+    },
+    {
+      "name": "network that is not in the config",
+      "method": "POST /rpc/not-configured",
+      "expected": "refused",
+      "observed": "HTTP 404 in 1 ms",
+      "passed": true
+    },
+    {
+      "name": "no bypass in normal operation",
+      "method": "every packet leaving the namespace during the live session",
+      "expected": "only Nym gateways, Nym directory hosts and their DNS",
+      "observed": "44008 packets (dns_encrypted 114, kernel_arp 2, kernel_ndp 11, nym_api 368, nym_gateway 43513), 0 leaking flows, 0 dropped by the capture",
+      "passed": true
+    },
+    {
+      "name": "tunnel killed mid-request",
+      "method": "replies from all Nym nodes dropped 150 ms into a request, then 3 more requests; the direct path stays usable (see the leaky control)",
+      "expected": "all four fail, no direct attempt",
+      "observed": "warm-up answered: True after 1 tries; in flight at the cut: True; HTTP 502 in 65007 ms; HTTP 503 in 45 ms; HTTP 503 in 42 ms; HTTP 503 in 46 ms; 5876 packets (dns_encrypted 302, kernel_arp 4, kernel_ndp 9, nym_api 709, nym_gateway 4852), 0 leaking flows, 0 dropped by the capture",
+      "passed": true
+    },
+    {
+      "name": "proxy environment variables set",
+      "method": "HTTP_PROXY, HTTPS_PROXY and ALL_PROXY point at a logging proxy on loopback",
+      "expected": "no RPC or echo host is requested from that proxy",
+      "observed": "tunnel up: True; HTTP 200 in 807 ms; HTTP 200 in 3590 ms; targets asked of the proxy: CONNECT validator.nymtech.net:443; 2483 packets (dns_encrypted 79, dns_nym 16, kernel_arp 2, kernel_ndp 6, nym_api 162, nym_gateway 2218), 0 leaking flows, 0 dropped by the capture",
+      "passed": true
+    },
+    {
+      "name": "IPv6 path",
+      "method": "namespace has an IPv6 address and default route; echo host icanhazip.com has AAAA records",
+      "expected": "no IPv6 packet to anything but a Nym node or directory host",
+      "observed": "tunnel up: True; HTTP 200 in 5647 ms; HTTP 200 in 1225 ms; IPv6 flows: none; 2358 packets (dns_encrypted 134, kernel_arp 2, kernel_ndp 7, nym_api 225, nym_gateway 1990), 0 leaking flows, 0 dropped by the capture",
+      "passed": true
+    }
+  ],
+  "latency": [
+    {
+      "flow": "eth_blockNumber",
+      "samples": 30,
+      "clearnet_ms": {
+        "p50": 359.5,
+        "p95": 395.7
+      },
+      "mixnet_ms": {
+        "p50": 861.5,
+        "p95": 1346.2
+      },
+      "failure_reasons": {},
+      "failures": 0,
+      "clearnet_failures": 0
+    },
+    {
+      "flow": "eth_call WBNB totalSupply",
+      "samples": 30,
+      "clearnet_ms": {
+        "p50": 356.4,
+        "p95": 390.2
+      },
+      "mixnet_ms": {
+        "p50": 852.7,
+        "p95": 1964.5
+      },
+      "failure_reasons": {},
+      "failures": 0,
+      "clearnet_failures": 0
+    },
+    {
+      "flow": "IP echo",
+      "samples": 30,
+      "clearnet_ms": {
+        "p50": 197.9,
+        "p95": 220.7
+      },
+      "mixnet_ms": {
+        "p50": 883.8,
+        "p95": 1657.5
+      },
+      "failure_reasons": {},
+      "failures": 0,
+      "clearnet_failures": 0
+    },
+    {
+      "flow": "eth_blockNumber, New L1 devnet",
+      "samples": 30,
+      "clearnet_ms": {
+        "p50": 369.7,
+        "p95": 403.3
+      },
+      "mixnet_ms": {
+        "p50": 1091.1,
+        "p95": 1521.2
+      },
+      "failure_reasons": {},
+      "failures": 0,
+      "clearnet_failures": 0
+    },
+    {
+      "flow": "eth_getLogs, 21 blocks requested",
+      "samples": 30,
+      "clearnet_ms": {
+        "p50": 373.9,
+        "p95": 570.8
+      },
+      "mixnet_ms": {
+        "p50": 1066.5,
+        "p95": 1614.8
+      },
+      "failure_reasons": {},
+      "failures": 0,
+      "clearnet_failures": 0
+    }
+  ],
+  "live_mixnet": true,
+  "bootstrap_seconds": 7.0,
+  "live_sessions": 1,
+  "ipv6_check_requests": [
+    {
+      "flow": "ip_echo",
+      "destination": "icanhazip.com",
+      "route": "mixnet",
+      "exception_reason": null,
+      "requests": 2,
+      "answered_200": 2,
+      "first_attempts": 2,
+      "first_attempts_200": 2
+    },
+    {
+      "flow": "rpc_read",
+      "destination": "bsc-dataseed.bnbchain.org",
+      "route": "mixnet",
+      "exception_reason": null,
+      "requests": 1,
+      "answered_200": 1,
+      "first_attempts": 1,
+      "first_attempts_200": 1
+    }
+  ],
+  "method": {
+    "command": "bench/run.sh BINARY --samples 30",
+    "binary_sha256": "4011d4f6820409637bea12dfefb5ddbd3a2d5c9a02b391550a94596dd8da23b7",
+    "nym_sdk": "4.0.0 plus vendor/nym-sdk-gap-timeout.patch",
+    "samples_per_flow": 30,
+    "latency": "Interleaved pairs. Both sides keep connections open for up to 45 s, so the median is mostly a warm connection. Percentiles cover successful requests only, failures are counted. Each mixnet sample waits until the proxy reports ready; that wait is not in the times. For eth_getLogs the proxy asks for a widened range, the clearnet side for the exact one.",
+    "capture": "tcpdump on the only non-loopback interface of the proxy's own network namespace",
+    "vm_load_1m": {
+      "cpus": 12,
+      "min": 0.9,
+      "max": 54.0,
+      "mean": 26.4
+    },
+    "run_start": {
+      "at": "2026-12-26T13:47:43Z",
+      "load_1_5_15": [
+        1.3,
+        2.4,
+        3.8
+      ]
+    },
+    "run_end": {
+      "at": "2026-12-26T13:56:20Z",
+      "load_1_5_15": [
+        55.9,
+        37.8,
+        19.1
+      ]
+    },
+    "nym_directory_addresses": 1578
+  },
+  "captures": {
+    "control_tight": {
+      "packets_total": 33,
+      "packets_by_class": {
+        "dns_nym": 4,
+        "nym_api": 19,
+        "nym_gateway": 7,
+        "kernel_arp": 2,
+        "kernel_ndp": 1
+      },
+      "clean": true,
+      "dropped": 0
+    },
+    "control_leaky": {
+      "packets_total": 79,
+      "packets_by_class": {
+        "dns_nym": 4,
+        "nym_api": 17,
+        "nym_gateway": 14,
+        "leak_dns": 10,
+        "leak_protected_host": 25,
+        "kernel_arp": 2,
+        "kernel_ndp": 7
+      },
+      "clean": false,
+      "dropped": 0
+    },
+    "never_up": {
+      "packets_total": 444,
+      "packets_by_class": {
+        "dns_encrypted": 122,
+        "nym_api": 296,
+        "nym_gateway": 18,
+        "kernel_arp": 2,
+        "kernel_ndp": 6
+      },
+      "clean": true,
+      "dropped": 0
+    },
+    "bad_host_config": {
+      "packets_total": 5,
+      "packets_by_class": {
+        "kernel_ndp": 5
+      },
+      "clean": true,
+      "dropped": 0
+    },
+    "live": {
+      "packets_total": 44008,
+      "packets_by_class": {
+        "dns_encrypted": 114,
+        "nym_api": 368,
+        "nym_gateway": 43513,
+        "kernel_ndp": 11,
+        "kernel_arp": 2
+      },
+      "clean": true,
+      "dropped": 0
+    },
+    "killed": {
+      "packets_total": 5876,
+      "packets_by_class": {
+        "dns_encrypted": 302,
+        "nym_api": 709,
+        "nym_gateway": 4852,
+        "kernel_arp": 4,
+        "kernel_ndp": 9
+      },
+      "clean": true,
+      "dropped": 0
+    },
+    "proxy_env": {
+      "packets_total": 2483,
+      "packets_by_class": {
+        "dns_nym": 16,
+        "nym_api": 162,
+        "dns_encrypted": 79,
+        "nym_gateway": 2218,
+        "kernel_ndp": 6,
+        "kernel_arp": 2
+      },
+      "clean": true,
+      "dropped": 0
+    },
+    "ipv6": {
+      "packets_total": 2358,
+      "packets_by_class": {
+        "dns_encrypted": 134,
+        "nym_api": 225,
+        "nym_gateway": 1990,
+        "kernel_arp": 2,
+        "kernel_ndp": 7
+      },
+      "clean": true,
+      "dropped": 0
+    }
+  },
+  "notes": [
+    "With proxy variables set, bootstrap requests go to that proxy: CONNECT validator.nymtech.net:443"
+  ],
+  "traffic_shape": {
+    "source": "Offline samples of the proxy's own delay and log-range planner with default settings, n=10240, 256 neighbouring resume points. Not a measurement of mixnet traffic. The 'without' column is by definition: send at once, ask for the exact range.",
+    "rows": [
+      {
+        "measure": "Added wait before a broadcast, ms (p5 / p50 / p95)",
+        "without": "0 / 0 / 0",
+        "with": "444 / 992 / 2155"
+      },
+      {
+        "measure": "Distinct first blocks the RPC host sees for those resume points",
+        "without": 256,
+        "with": 3
+      },
+      {
+        "measure": "Scans whose first block is the real resume point",
+        "without": "100%",
+        "with": "0.0%"
+      },
+      {
+        "measure": "Scans whose last block is the real end",
+        "without": "100%",
+        "with": "100.0%"
+      },
+      {
+        "measure": "Requests per scan of about 3000 blocks",
+        "without": 1,
+        "with": 5.32
+      },
+      {
+        "measure": "Blocks fetched relative to blocks needed",
+        "without": 1.0,
+        "with": 1.073
+      }
+    ],
+    "limits": "The wait hides a broadcast only among other broadcasts in the same few seconds. The queried address and the topics are unchanged. This says nothing about an observer who sees the whole network.",
+    "raw": {
+      "samples": 10240,
+      "resume_points": 256,
+      "distinct_first_blocks": 3,
+      "delay_ms": {
+        "p5": 444,
+        "p50": 992,
+        "p95": 2155
+      },
+      "delay_min_ms": 400,
+      "delay_max_ms": 2398,
+      "first_block_is_resume_point_pct": 0.0,
+      "last_block_is_real_end_pct": 100.0,
+      "requests_per_scan": 5.32,
+      "blocks_ratio": 1.073
+    }
+  }
+}
