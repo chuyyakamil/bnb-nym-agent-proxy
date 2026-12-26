@@ -1,0 +1,36 @@
+{"at":"2026-12-26T13:19:00.247750894+00:00","method":"POST","ms":863,"note":"{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":\"0x61\"}","round":0,"session":0,"status":200,"url":"https://bsc-testnet-dataseed.bnbchain.org/","via":"clearnet"}
+{"at":"2026-12-26T13:19:00.681487860+00:00","method":"GET","ms":433,"note":"","round":0,"session":0,"status":200,"url":"https://postman-echo.com/get","via":"clearnet"}
+{"at":"2026-12-26T13:19:01.035507799+00:00","method":"GET","ms":353,"note":"","round":0,"session":0,"status":200,"url":"https://api.ipify.org/","via":"clearnet"}
+{"at":"2026-12-26T13:19:01.244957329+00:00","method":"POST","ms":209,"note":"","round":0,"session":0,"status":200,"url":"https://postman-echo.com/post","via":"clearnet"}
+{"at":"2026-12-26T13:19:01.406471922+00:00","method":"POST","ms":161,"note":"{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":\"0x61\"}","round":0,"session":0,"status":200,"url":"https://bsc-testnet-dataseed.bnbchain.org/","via":"clearnet"}
+{"at":"2026-12-26T13:19:01.567347553+00:00","method":"POST","ms":160,"note":"{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":\"0x61\"}","round":0,"session":0,"status":200,"url":"https://bsc-testnet-dataseed.bnbchain.org/","via":"clearnet"}
+{"at":"2026-12-26T13:19:01.774580330+00:00","method":"GET","ms":207,"note":"","round":0,"session":0,"status":200,"url":"https://postman-echo.com/get","via":"clearnet"}
+{"at":"2026-12-26T13:19:01.982585053+00:00","method":"GET","ms":207,"note":"","round":0,"session":0,"status":200,"url":"https://api.ipify.org/","via":"clearnet"}
+{"at":"2026-12-26T13:19:02.191468974+00:00","method":"POST","ms":208,"note":"","round":0,"session":0,"status":200,"url":"https://postman-echo.com/post","via":"clearnet"}
+{"at":"2026-12-26T13:19:02.353107092+00:00","method":"POST","ms":161,"note":"{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":\"0x61\"}","round":0,"session":0,"status":200,"url":"https://bsc-testnet-dataseed.bnbchain.org/","via":"clearnet"}
+{"event":"session failed to start: probe through a new session failed: request timed out after 20000 ms","ms":26931,"session":0}
+{"event":"session ready","ms":15378,"session":2}
+{"error":null,"ms":43408,"tunnel_ready":true}
+{"event":"session ended: no replies for 15 s","ms":28274,"session":2}
+{"at":"2026-12-26T13:20:06.682426297+00:00","method":"POST","ms":20920,"note":"transport failure: session lost during the request","round":0,"session":2,"status":null,"url":"https://bsc-testnet-dataseed.bnbchain.org/","via":"nym"}
+{"event":"session ready","ms":11335,"session":3}
+{"event":"session ended: no replies for 15 s","ms":23440,"session":3}
+{"at":"2026-12-26T13:20:35.029661855+00:00","method":"GET","ms":16971,"note":"transport failure: session lost during the request","round":0,"session":3,"status":null,"url":"https://postman-echo.com/get","via":"nym"}
+{"event":"session ready","ms":20912,"session":4}
+{"at":"2026-12-26T13:20:57.288578013+00:00","method":"GET","ms":1252,"note":"","round":0,"session":4,"status":200,"url":"https://api.ipify.org/","via":"nym"}
+{"event":"session ended: no replies for 15 s","ms":38977,"session":4}
+{"at":"2026-12-26T13:21:20.964437266+00:00","method":"POST","ms":23675,"note":"transport failure: session lost during the request","round":0,"session":4,"status":null,"url":"https://postman-echo.com/post","via":"nym"}
+{"event":"session ready","ms":19430,"session":5}
+{"event":"session ended: no replies for 15 s","ms":31065,"session":5}
+{"at":"2026-12-26T13:21:57.405036268+00:00","method":"POST","ms":16942,"note":"transport failure: session lost during the request","round":0,"session":5,"status":null,"url":"https://bsc-testnet-dataseed.bnbchain.org/","via":"nym"}
+{"event":"session ready","ms":9113,"session":6}
+{"event":"session ended: no replies for 15 s","ms":23943,"session":6}
+{"at":"2026-12-26T13:22:24.534336392+00:00","method":"POST","ms":18013,"note":"transport failure: session lost during the request","round":0,"session":6,"status":null,"url":"https://bsc-testnet-dataseed.bnbchain.org/","via":"nym"}
+{"event":"session ready","ms":8076,"session":7}
+{"event":"session ended: no replies for 15 s","ms":25117,"session":7}
+{"at":"2026-12-26T13:22:52.625082838+00:00","method":"GET","ms":19980,"note":"transport failure: session lost during the request","round":0,"session":7,"status":null,"url":"https://postman-echo.com/get","via":"nym"}
+{"event":"session ready","ms":12238,"session":8}
+{"at":"2026-12-26T13:23:05.506398550+00:00","method":"GET","ms":622,"note":"","round":0,"session":8,"status":200,"url":"https://api.ipify.org/","via":"nym"}
+{"at":"2026-12-26T13:23:13.408107541+00:00","method":"POST","ms":7901,"note":"","round":0,"session":8,"status":200,"url":"https://postman-echo.com/post","via":"nym"}
+{"at":"2026-12-26T13:23:34.446684927+00:00","method":"POST","ms":21038,"note":"transport failure: session lost during the request","round":0,"session":8,"status":null,"url":"https://bsc-testnet-dataseed.bnbchain.org/","via":"nym"}
+{"event":"session ended: no replies for 15 s","ms":37063,"session":8}

@@ -1,0 +1,23 @@
+{"at":"2026-12-26T12:28:08.362878887+00:00","method":"POST","ms":855,"note":"{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":\"0x61\"}","round":0,"session":0,"status":200,"url":"https://bsc-testnet-dataseed.bnbchain.org/","via":"clearnet"}
+{"at":"2026-12-26T12:28:08.851011221+00:00","method":"GET","ms":488,"note":"","round":0,"session":0,"status":200,"url":"https://postman-echo.com/get","via":"clearnet"}
+{"at":"2026-12-26T12:28:09.187833304+00:00","method":"GET","ms":336,"note":"","round":0,"session":0,"status":200,"url":"https://api.ipify.org/","via":"clearnet"}
+{"at":"2026-12-26T12:28:09.400110138+00:00","method":"POST","ms":212,"note":"","round":0,"session":0,"status":200,"url":"https://postman-echo.com/post","via":"clearnet"}
+{"at":"2026-12-26T12:28:09.574299399+00:00","method":"POST","ms":174,"note":"{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":\"0x61\"}","round":0,"session":0,"status":200,"url":"https://bsc-testnet-dataseed.bnbchain.org/","via":"clearnet"}
+{"at":"2026-12-26T12:28:09.749453612+00:00","method":"POST","ms":175,"note":"{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":\"0x61\"}","round":0,"session":0,"status":200,"url":"https://bsc-testnet-dataseed.bnbchain.org/","via":"clearnet"}
+{"at":"2026-12-26T12:28:09.954188028+00:00","method":"GET","ms":204,"note":"","round":0,"session":0,"status":200,"url":"https://postman-echo.com/get","via":"clearnet"}
+{"at":"2026-12-26T12:28:10.151727379+00:00","method":"GET","ms":197,"note":"","round":0,"session":0,"status":200,"url":"https://api.ipify.org/","via":"clearnet"}
+{"at":"2026-12-26T12:28:10.361190854+00:00","method":"POST","ms":209,"note":"","round":0,"session":0,"status":200,"url":"https://postman-echo.com/post","via":"clearnet"}
+{"at":"2026-12-26T12:28:10.535100646+00:00","method":"POST","ms":173,"note":"{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":\"0x61\"}","round":0,"session":0,"status":200,"url":"https://bsc-testnet-dataseed.bnbchain.org/","via":"clearnet"}
+{"event":"session failed to start: probe through a new session failed: request timed out after 20000 ms","ms":26889,"session":0}
+{"event":"session ready","ms":9016,"session":2}
+{"error":null,"ms":36980,"tunnel_ready":true}
+{"at":"2026-12-26T12:29:07.520928084+00:00","method":"POST","ms":20005,"note":"transport failure: dns: no answer for bsc-testnet-dataseed.bnbchain.org","round":0,"session":2,"status":null,"url":"https://bsc-testnet-dataseed.bnbchain.org/","via":"nym"}
+{"at":"2026-12-26T12:29:27.530605593+00:00","method":"GET","ms":20008,"note":"transport failure: dns: no answer for postman-echo.com","round":0,"session":2,"status":null,"url":"https://postman-echo.com/get","via":"nym"}
+{"at":"2026-12-26T12:29:37.516373765+00:00","method":"GET","ms":9985,"note":"transport failure: http: connection error","round":0,"session":2,"status":null,"url":"https://api.ipify.org/","via":"nym"}
+{"at":"2026-12-26T12:29:49.349299971+00:00","method":"POST","ms":11832,"note":"","round":0,"session":2,"status":200,"url":"https://postman-echo.com/post","via":"nym"}
+{"at":"2026-12-26T12:29:54.522125076+00:00","method":"POST","ms":5172,"note":"{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":\"0x61\"}","round":0,"session":2,"status":200,"url":"https://bsc-testnet-dataseed.bnbchain.org/","via":"nym"}
+{"at":"2026-12-26T12:29:55.367488231+00:00","method":"POST","ms":845,"note":"{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":\"0x61\"}","round":0,"session":2,"status":200,"url":"https://bsc-testnet-dataseed.bnbchain.org/","via":"nym"}
+{"at":"2026-12-26T12:29:56.285587523+00:00","method":"GET","ms":918,"note":"","round":0,"session":2,"status":200,"url":"https://postman-echo.com/get","via":"nym"}
+{"at":"2026-12-26T12:30:03.606261344+00:00","method":"GET","ms":7320,"note":"","round":0,"session":2,"status":200,"url":"https://api.ipify.org/","via":"nym"}
+{"at":"2026-12-26T12:30:05.932088505+00:00","method":"POST","ms":2325,"note":"","round":0,"session":2,"status":200,"url":"https://postman-echo.com/post","via":"nym"}
+{"at":"2026-12-26T12:30:30.937651532+00:00","method":"POST","ms":25005,"note":"request timed out after 25000 ms","round":0,"session":2,"status":null,"url":"https://bsc-testnet-dataseed.bnbchain.org/","via":"nym"}

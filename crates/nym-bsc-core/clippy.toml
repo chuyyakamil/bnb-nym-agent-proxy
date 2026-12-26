@@ -1,0 +1,11 @@
+disallowed-types = [
+    { path = "std::net::TcpStream", reason = "outbound traffic goes through Transport" },
+    { path = "std::net::UdpSocket", reason = "outbound traffic goes through Transport" },
+    { path = "tokio::net::TcpStream", reason = "outbound traffic goes through Transport" },
+    { path = "tokio::net::TcpSocket", reason = "outbound traffic goes through Transport" },
+    { path = "tokio::net::UdpSocket", reason = "outbound traffic goes through Transport" },
+]
+disallowed-methods = [
+    { path = "tokio::net::lookup_host", reason = "DNS goes through the tunnel" },
+    { path = "std::net::ToSocketAddrs::to_socket_addrs", reason = "DNS goes through the tunnel" },
+]

@@ -1,0 +1,127 @@
+# NymBSC proxy configuration. If the tunnel is down, requests fail; there is no direct path.
+listen_addr: "127.0.0.1:8545"
+transport_mode: "nym"        # nym, or simulated for offline tests
+fail_closed: true            # the only accepted value
+ipr_address: null            # fixed Nym exit; null picks one automatically
+# Queried over UDP inside the tunnel.
+mixnet_dns_servers:
+  - "1.1.1.1:53"
+  - "9.9.9.9:53"
+request_timeout_ms: 25000
+# One call with all its retries. Each attempt is a row in the audit log.
+total_deadline_ms: 90000
+max_attempts: 4
+tunnel_connect_timeout_ms: 120000
+health_check_interval_s: 60  # checks the tunnel with up to 3 read hosts; 0 turns it off
+max_concurrent_requests: 6
+audit_db_path: "./data/nym-bsc-audit.db"
+report_path: "./reports/routing-report.json"
+console_dir: "./dashboard/dist/console"  # built dashboard, served at /
+ip_echo_url: "https://api.ipify.org/"
+# Browser origins that may call the local API, besides the proxy's own.
+allowed_origins: []
+
+swizzle:
+  broadcast_delay_min_ms: 400
+  broadcast_delay_max_ms: 2400
+  broadcast_delay_poisson_mean_ms: 1100
+  log_range_grid_spacing: 256
+  log_range_start_jitter: 128
+  log_range_concurrency: 3
+  log_chunk_min_blocks: 400
+  log_chunk_max_blocks: 1000
+  log_chunk_max_overlap: 16
+  log_max_blocks: 20000
+
+# Exact host names. Anything else is refused.
+allow_hosts:
+  - "bsc-dataseed.bnbchain.org"
+  - "bsc-dataseed.defibit.io"
+  - "bsc-dataseed.ninicoin.io"
+  - "bsc-dataseed-public.bnbchain.org"
+  - "rpc-bnb.blockmachine.io"
+  - "bsc-testnet-dataseed.bnbchain.org"
+  - "bsc-testnet.bnbchain.org"
+  - "bsc-prebsc-dataseed.bnbchain.org"
+  - "opbnb-mainnet-rpc.bnbchain.org"
+  - "opbnb.publicnode.com"
+  - "opbnb-testnet-rpc.bnbchain.org"
+  - "opbnb-testnet-rpc.publicnode.com"
+  - "newl1-devnet-rpc.bnbchain.org"
+  - "newl1-devnet-gateway.bnbchain.org"
+  - "api.ipify.org"
+
+# A broadcast host may not also serve reads or logs unless the network sets
+# allow_shared_upstream. Reads and logs on one host only give a warning.
+networks:
+  bsc:
+    chain_id: 56
+    label: "BNB Smart Chain Mainnet"
+    read_rpcs:
+      - "https://bsc-dataseed.bnbchain.org"
+      - "https://bsc-dataseed.defibit.io"
+    # The dataseed hosts answer eth_getLogs with "limit exceeded".
+    log_rpcs:
+      - "https://rpc-bnb.blockmachine.io"
+    broadcast_rpcs:
+      - "https://bsc-dataseed.ninicoin.io"
+      - "https://bsc-dataseed-public.bnbchain.org"
+  bsc-testnet:
+    chain_id: 97
+    label: "BNB Smart Chain Testnet"
+    read_rpcs:
+      - "https://bsc-testnet-dataseed.bnbchain.org"
+    log_rpcs:
+      - "https://bsc-prebsc-dataseed.bnbchain.org"
+    broadcast_rpcs:
+      - "https://bsc-testnet.bnbchain.org"
+  opbnb:
+    chain_id: 204
+    label: "opBNB Mainnet"
+    read_rpcs:
+      - "https://opbnb-mainnet-rpc.bnbchain.org"
+    log_rpcs:
+      - "https://opbnb-mainnet-rpc.bnbchain.org"
+    broadcast_rpcs:
+      - "https://opbnb.publicnode.com"
+  opbnb-testnet:
+    chain_id: 5611
+    label: "opBNB Testnet"
+    read_rpcs:
+      - "https://opbnb-testnet-rpc.bnbchain.org"
+    log_rpcs:
+      - "https://opbnb-testnet-rpc.bnbchain.org"
+    broadcast_rpcs:
+      - "https://opbnb-testnet-rpc.publicnode.com"
+  newl1:
+    chain_id: 1105
+    label: "BNB Chain New L1 Devnet"
+    read_rpcs:
+      - "https://newl1-devnet-rpc.bnbchain.org"
+    log_rpcs:
+      - "https://newl1-devnet-rpc.bnbchain.org"
+    # The gateway does not track delivery. Poll receipts on the read host.
+    broadcast_rpcs:
+      - "https://newl1-devnet-gateway.bnbchain.org"
+
+# AI agent gateway (nym-bsc-proxy mcp). Payments are off unless enabled here.
+agent:
+  payments:
+    enabled: false
+    # Needed as well for any chain that is not a known test chain.
+    allow_mainnet: false
+    # Chain id to AgentSpendVault address. Chains not listed cannot be paid on.
+    vaults: {}
+    #  97: "0x..."
+    # Exactly one key source: a 0600 file, or the name of an env var.
+    # key_file: "./data/agent.key"
+    # key_env: "NYM_BSC_AGENT_KEY"
+    max_gas_price_gwei: 10
+    max_gas: 200000
+    min_gas: 100000
+    # Lowest gas price per chain id, in wei. A lower answer from a node is raised to this.
+    # Chains not listed use 1000000.
+    min_gas_price_wei:
+      56: 50000000
+      97: 100000000
+    prepared_ttl_s: 300

@@ -1,0 +1,16 @@
+/target
+**/*.rs.bk
+*.db
+*.db-shm
+*.db-wal
+*.jsonl
+/routing-report.json
+/routing-report.md
+contracts/out
+contracts/cache
+contracts/broadcast
+node_modules
+.env
+/.work
+/reports/raw
+*.pcap

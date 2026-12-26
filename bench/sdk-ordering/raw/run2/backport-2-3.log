@@ -1,0 +1,23 @@
+{"at":"2026-12-26T13:19:00.270479940+00:00","method":"POST","ms":882,"note":"{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":\"0x61\"}","round":0,"session":0,"status":200,"url":"https://bsc-testnet-dataseed.bnbchain.org/","via":"clearnet"}
+{"at":"2026-12-26T13:19:00.694633996+00:00","method":"GET","ms":424,"note":"","round":0,"session":0,"status":200,"url":"https://postman-echo.com/get","via":"clearnet"}
+{"at":"2026-12-26T13:19:01.054988299+00:00","method":"GET","ms":360,"note":"","round":0,"session":0,"status":200,"url":"https://api.ipify.org/","via":"clearnet"}
+{"at":"2026-12-26T13:19:01.263817023+00:00","method":"POST","ms":208,"note":"","round":0,"session":0,"status":200,"url":"https://postman-echo.com/post","via":"clearnet"}
+{"at":"2026-12-26T13:19:01.429781267+00:00","method":"POST","ms":165,"note":"{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":\"0x61\"}","round":0,"session":0,"status":200,"url":"https://bsc-testnet-dataseed.bnbchain.org/","via":"clearnet"}
+{"at":"2026-12-26T13:19:01.596101956+00:00","method":"POST","ms":166,"note":"{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":\"0x61\"}","round":0,"session":0,"status":200,"url":"https://bsc-testnet-dataseed.bnbchain.org/","via":"clearnet"}
+{"at":"2026-12-26T13:19:01.809929721+00:00","method":"GET","ms":213,"note":"","round":0,"session":0,"status":200,"url":"https://postman-echo.com/get","via":"clearnet"}
+{"at":"2026-12-26T13:19:02.009339267+00:00","method":"GET","ms":199,"note":"","round":0,"session":0,"status":200,"url":"https://api.ipify.org/","via":"clearnet"}
+{"at":"2026-12-26T13:19:02.222689629+00:00","method":"POST","ms":213,"note":"","round":0,"session":0,"status":200,"url":"https://postman-echo.com/post","via":"clearnet"}
+{"at":"2026-12-26T13:19:02.389512109+00:00","method":"POST","ms":166,"note":"{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":\"0x61\"}","round":0,"session":0,"status":200,"url":"https://bsc-testnet-dataseed.bnbchain.org/","via":"clearnet"}
+{"event":"session failed to start: probe through a new session failed: transport failure: tls: tls handshake eof","ms":10163,"session":0}
+{"event":"session ready","ms":13232,"session":2}
+{"error":null,"ms":24459,"tunnel_ready":true}
+{"at":"2026-12-26T13:19:38.402170499+00:00","method":"POST","ms":11552,"note":"{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":\"0x61\"}","round":0,"session":2,"status":200,"url":"https://bsc-testnet-dataseed.bnbchain.org/","via":"nym"}
+{"at":"2026-12-26T13:19:47.938699456+00:00","method":"GET","ms":9536,"note":"","round":0,"session":2,"status":200,"url":"https://postman-echo.com/get","via":"nym"}
+{"at":"2026-12-26T13:19:55.198490978+00:00","method":"GET","ms":7259,"note":"","round":0,"session":2,"status":200,"url":"https://api.ipify.org/","via":"nym"}
+{"at":"2026-12-26T13:19:56.353255416+00:00","method":"POST","ms":1154,"note":"","round":0,"session":2,"status":200,"url":"https://postman-echo.com/post","via":"nym"}
+{"at":"2026-12-26T13:19:57.619596204+00:00","method":"POST","ms":1266,"note":"{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":\"0x61\"}","round":0,"session":2,"status":200,"url":"https://bsc-testnet-dataseed.bnbchain.org/","via":"nym"}
+{"at":"2026-12-26T13:19:59.734915586+00:00","method":"POST","ms":2115,"note":"{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":\"0x61\"}","round":0,"session":2,"status":200,"url":"https://bsc-testnet-dataseed.bnbchain.org/","via":"nym"}
+{"at":"2026-12-26T13:20:02.325467484+00:00","method":"GET","ms":2590,"note":"","round":0,"session":2,"status":200,"url":"https://postman-echo.com/get","via":"nym"}
+{"at":"2026-12-26T13:20:03.799436064+00:00","method":"GET","ms":1473,"note":"","round":0,"session":2,"status":200,"url":"https://api.ipify.org/","via":"nym"}
+{"at":"2026-12-26T13:20:11.863361145+00:00","method":"POST","ms":8063,"note":"","round":0,"session":2,"status":200,"url":"https://postman-echo.com/post","via":"nym"}
+{"at":"2026-12-26T13:20:14.376587754+00:00","method":"POST","ms":2513,"note":"{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":\"0x61\"}","round":0,"session":2,"status":200,"url":"https://bsc-testnet-dataseed.bnbchain.org/","via":"nym"}

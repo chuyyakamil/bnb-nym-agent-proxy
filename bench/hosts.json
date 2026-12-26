@@ -1,0 +1,46 @@
+{
+  "nym_api": [
+    "validator.nymtech.net",
+    "rpc.nymtech.net",
+    "blockstream.nymtech.net",
+    "nymtech.net",
+    "nym-api-signer-1.nymtech.net",
+    "nym-api-signer-2.nymtech.net",
+    "nymvpn.com",
+    "cdn1.media-platform.net",
+    "edge1.streaming-gateway.com",
+    "nym-frontdoor.global.ssl.fastly.net",
+    "nymvpn-frontdoor.global.ssl.fastly.net",
+    "nym-frontdoor.vercel.app",
+    "fastly-support.global.ssl.fastly.net",
+    "yelp.global.ssl.fastly.net",
+    "pypi.global.ssl.fastly.net",
+    "vercel.app",
+    "vercel.com"
+  ],
+  "doh_resolvers": [
+    "cloudflare-dns.com",
+    "one.one.one.one",
+    "dns.quad9.net",
+    "dns.google"
+  ],
+  "resolver_ips": [
+    "1.1.1.1",
+    "1.0.0.1",
+    "8.8.8.8",
+    "8.8.4.4",
+    "9.9.9.9",
+    "149.112.112.112"
+  ],
+  "protected": [
+    "bnbchain.org",
+    "bsc-dataseed.defibit.io",
+    "bsc-dataseed.ninicoin.io",
+    "api.ipify.org",
+    "icanhazip.com",
+    "checkip.amazonaws.com",
+    "rpc-bnb.blockmachine.io",
+    "publicnode.com",
+    "example.com"
+  ]
+}

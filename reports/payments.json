@@ -1,0 +1,26 @@
+{
+ "chain_id": 97,
+ "vault": "0xB602905721a273AE520562B96394f6f397F47686",
+ "transactions": [
+  {
+   "hash": "0xbe92e0c4304422f6827b7344819574539bcb59ac78753b22c09eca7329a120df",
+   "note": "Agent pays 0.00001 tBNB from the vault"
+  },
+  {
+   "hash": "0x6afaa7391abba9468f6135df866293f13dfd41095cfa93aefe5b1c820bb385f7",
+   "note": "Vault deployed"
+  },
+  {
+   "hash": "0xe0e33dcbc7e7cec00a8e056861f9c619bc334dc1b94c7542051f8f7f2cd5cf98",
+   "note": "Owner allows the recipient, our own second address"
+  },
+  {
+   "hash": "0xa29d4e3e4dc65484028b9e2b206d6fa0f8ab539ced2a7100ee5f12e208106234",
+   "note": "Owner funds the vault"
+  },
+  {
+   "hash": "0xcd94088b2e94101cafcea295379731dd2adc869f4d563ef8b65c938b0964dc75",
+   "note": "Owner gives the agent gas money"
+  }
+ ]
+}

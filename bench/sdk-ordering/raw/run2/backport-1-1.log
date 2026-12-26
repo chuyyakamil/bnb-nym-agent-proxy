@@ -1,0 +1,24 @@
+{"at":"2026-12-26T13:15:46.335294185+00:00","method":"POST","ms":989,"note":"{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":\"0x61\"}","round":0,"session":0,"status":200,"url":"https://bsc-testnet-dataseed.bnbchain.org/","via":"clearnet"}
+{"at":"2026-12-26T13:15:46.785472247+00:00","method":"GET","ms":450,"note":"","round":0,"session":0,"status":200,"url":"https://postman-echo.com/get","via":"clearnet"}
+{"at":"2026-12-26T13:15:47.151851127+00:00","method":"GET","ms":366,"note":"","round":0,"session":0,"status":200,"url":"https://api.ipify.org/","via":"clearnet"}
+{"at":"2026-12-26T13:15:47.361733760+00:00","method":"POST","ms":209,"note":"","round":0,"session":0,"status":200,"url":"https://postman-echo.com/post","via":"clearnet"}
+{"at":"2026-12-26T13:15:47.528590398+00:00","method":"POST","ms":166,"note":"{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":\"0x61\"}","round":0,"session":0,"status":200,"url":"https://bsc-testnet-dataseed.bnbchain.org/","via":"clearnet"}
+{"at":"2026-12-26T13:15:47.697299830+00:00","method":"POST","ms":168,"note":"{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":\"0x61\"}","round":0,"session":0,"status":200,"url":"https://bsc-testnet-dataseed.bnbchain.org/","via":"clearnet"}
+{"at":"2026-12-26T13:15:47.905819863+00:00","method":"GET","ms":208,"note":"","round":0,"session":0,"status":200,"url":"https://postman-echo.com/get","via":"clearnet"}
+{"at":"2026-12-26T13:15:48.099036389+00:00","method":"GET","ms":193,"note":"","round":0,"session":0,"status":200,"url":"https://api.ipify.org/","via":"clearnet"}
+{"at":"2026-12-26T13:15:48.656271516+00:00","method":"POST","ms":557,"note":"","round":0,"session":0,"status":200,"url":"https://postman-echo.com/post","via":"clearnet"}
+{"at":"2026-12-26T13:15:48.823322031+00:00","method":"POST","ms":167,"note":"{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":\"0x61\"}","round":0,"session":0,"status":200,"url":"https://bsc-testnet-dataseed.bnbchain.org/","via":"clearnet"}
+{"event":"session ready","ms":16462,"session":1}
+{"error":null,"ms":16474,"tunnel_ready":true}
+{"at":"2026-12-26T13:16:30.299842307+00:00","method":"POST","ms":25001,"note":"request timed out after 25000 ms","round":0,"session":1,"status":null,"url":"https://bsc-testnet-dataseed.bnbchain.org/","via":"nym"}
+{"at":"2026-12-26T13:16:39.359150614+00:00","method":"GET","ms":9059,"note":"","round":0,"session":1,"status":200,"url":"https://postman-echo.com/get","via":"nym"}
+{"at":"2026-12-26T13:16:40.364144890+00:00","method":"GET","ms":1004,"note":"","round":0,"session":1,"status":200,"url":"https://api.ipify.org/","via":"nym"}
+{"at":"2026-12-26T13:16:41.538120105+00:00","method":"POST","ms":1173,"note":"","round":0,"session":1,"status":200,"url":"https://postman-echo.com/post","via":"nym"}
+{"at":"2026-12-26T13:17:06.539631119+00:00","method":"POST","ms":25001,"note":"request timed out after 25000 ms","round":0,"session":1,"status":null,"url":"https://bsc-testnet-dataseed.bnbchain.org/","via":"nym"}
+{"at":"2026-12-26T13:17:31.540857696+00:00","method":"POST","ms":25001,"note":"request timed out after 25000 ms","round":0,"session":1,"status":null,"url":"https://bsc-testnet-dataseed.bnbchain.org/","via":"nym"}
+{"event":"session ended: repeated timeouts","ms":98851,"session":1}
+{"event":"session ready","ms":9402,"session":2}
+{"at":"2026-12-26T13:17:45.692246186+00:00","method":"GET","ms":4734,"note":"","round":0,"session":2,"status":200,"url":"https://postman-echo.com/get","via":"nym"}
+{"at":"2026-12-26T13:17:48.851338092+00:00","method":"GET","ms":3159,"note":"","round":0,"session":2,"status":200,"url":"https://api.ipify.org/","via":"nym"}
+{"at":"2026-12-26T13:17:51.166128978+00:00","method":"POST","ms":2314,"note":"","round":0,"session":2,"status":200,"url":"https://postman-echo.com/post","via":"nym"}
+{"at":"2026-12-26T13:17:57.325826873+00:00","method":"POST","ms":6159,"note":"{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":\"0x61\"}","round":0,"session":2,"status":200,"url":"https://bsc-testnet-dataseed.bnbchain.org/","via":"nym"}

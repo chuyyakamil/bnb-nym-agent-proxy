@@ -1,0 +1,175 @@
+{
+ "kind": "BSC testnet run through the Nym mixnet",
+ "chain_id": 97,
+ "transport": "nym",
+ "binary_sha256": "4011d4f6820409637bea12dfefb5ddbd3a2d5c9a02b391550a94596dd8da23b7",
+ "written": "2026-12-26T14:54:34.715+00:00",
+ "addresses": {
+  "owner": "0xE577418bDbC7e8EfADadBD35F60C2643178c2ACa",
+  "agent": "0x631C7deEB94888059078B76D19a541a4717f8636",
+  "recipient": "0xCCF030B0211C416E4ecC32071d919F30ce848eB6",
+  "vault": "0xB602905721a273AE520562B96394f6f397F47686"
+ },
+ "recipient_note": "The recipient is our own second address, not a third party.",
+ "limits_wei": {
+  "per_payment": "20000000000000",
+  "daily": "50000000000000"
+ },
+ "funding_wei": {
+  "vault": "20000000000000",
+  "agent_gas": "30000000000000"
+ },
+ "transactions": {
+  "deploy": {
+   "hash": "0x6afaa7391abba9468f6135df866293f13dfd41095cfa93aefe5b1c820bb385f7",
+   "block": 150746038,
+   "gas_used": 762025,
+   "gas_price_wei": "100000000",
+   "nonce": 0
+  },
+  "allow": {
+   "hash": "0xe0e33dcbc7e7cec00a8e056861f9c619bc334dc1b94c7542051f8f7f2cd5cf98",
+   "block": 150746095,
+   "gas_used": 45840,
+   "gas_price_wei": "100000000",
+   "nonce": 1
+  },
+  "fund": {
+   "hash": "0xa29d4e3e4dc65484028b9e2b206d6fa0f8ab539ced2a7100ee5f12e208106234",
+   "block": 150746119,
+   "gas_used": 21055,
+   "gas_price_wei": "100000000",
+   "nonce": 2
+  },
+  "agent-gas": {
+   "hash": "0xcd94088b2e94101cafcea295379731dd2adc869f4d563ef8b65c938b0964dc75",
+   "block": 150746146,
+   "gas_used": 21000,
+   "gas_price_wei": "100000000",
+   "nonce": 3
+  },
+  "payment": {
+   "hash": "0xbe92e0c4304422f6827b7344819574539bcb59ac78753b22c09eca7329a120df",
+   "block": 150746214,
+   "gas_used": 134806
+  }
+ },
+ "reference": "testnet-invoice-0001",
+ "payment": {
+  "payment_id": "pay-1",
+  "status": "paid",
+  "prepared": {
+   "agent": "0x631c7deeb94888059078b76d19a541a4717f8636",
+   "amount_bnb": "0.000010000000000000",
+   "amount_wei": "10000000000000",
+   "chain_id": 97,
+   "expires_in_s": 300,
+   "gas_limit": 164451,
+   "gas_price_wei": "100000000",
+   "max_fee_wei": "16445100000000",
+   "memo": "0xa7183d788008ace249f87b18e13f637c590b39e6d6a79af534d4a12298ea1b3f",
+   "network": "bsc-testnet",
+   "note": "Nothing has been signed or sent. The payment will be public onchain.",
+   "payment_id": "pay-1",
+   "reference": "testnet-invoice-0001",
+   "remaining_today_wei": "50000000000000",
+   "to": "0xccf030b0211c416e4ecc32071d919f30ce848eb6",
+   "vault": "0xb602905721a273ae520562b96394f6f397f47686"
+  },
+  "sent": {
+   "amount_wei": "10000000000000",
+   "chain_id": 97,
+   "network": "bsc-testnet",
+   "next": "Confirmed. This bill is paid.",
+   "payment_id": "pay-1",
+   "reference": "testnet-invoice-0001",
+   "status": "paid",
+   "to": "0xccf030b0211c416e4ecc32071d919f30ce848eb6",
+   "tx_hash": "0xbe92e0c4304422f6827b7344819574539bcb59ac78753b22c09eca7329a120df"
+  },
+  "first_send": "2026-12-26T14:54:13.605+00:00",
+  "paid_seen": "2026-12-26T14:54:20.813+00:00"
+ },
+ "checks": {
+  "payment_tx": "0xbe92e0c4304422f6827b7344819574539bcb59ac78753b22c09eca7329a120df",
+  "payment_receipt": {
+   "blockHash": "0xe617253ad5468340eb210989d6e1d15f6757fc6d1fed545acd68e6d04fcf46ba",
+   "block_number": 150746214,
+   "contractAddress": null,
+   "from": "0x631c7deeb94888059078b76d19a541a4717f8636",
+   "gas_used": 134806,
+   "log_count": 1,
+   "logs": [
+    {
+     "address": "0xb602905721a273ae520562b96394f6f397f47686",
+     "blockNumber": "0x8fc3466",
+     "data": "0x000000000000000000000000000000000000000000000000000009184e72a000",
+     "logIndex": "0x1",
+     "topics": [
+      "0x035f6e75c72a95350cabcd5914215a5f5a5e96c779308f343cae5da3f13a7f01",
+      "0x000000000000000000000000ccf030b0211c416e4ecc32071d919f30ce848eb6",
+      "0xa7183d788008ace249f87b18e13f637c590b39e6d6a79af534d4a12298ea1b3f"
+     ],
+     "transactionHash": "0xbe92e0c4304422f6827b7344819574539bcb59ac78753b22c09eca7329a120df"
+    }
+   ],
+   "network": "bsc-testnet",
+   "status": "success",
+   "to": "0xb602905721a273ae520562b96394f6f397f47686",
+   "tx_hash": "0xbe92e0c4304422f6827b7344819574539bcb59ac78753b22c09eca7329a120df"
+  },
+  "same_reference": {
+   "code": "already_paid",
+   "message": "this reference has already been paid from this vault; do not pay the bill again"
+  },
+  "over_limit_amount_wei": "21000000000000",
+  "over_limit": {
+   "code": "vault_rejected",
+   "message": "amount 21000000000000 wei is over the per-payment limit of 20000000000000 wei"
+  },
+  "over_limit_vault_error": "PerTxLimitExceeded, as decoded by the gateway",
+  "broadcasts_before_refusals": 5,
+  "broadcasts_after_refusals": 5,
+  "vault_wei_left": "10000000000000",
+  "vault_wei_expected": "10000000000000",
+  "recipient_wei_gained": "10000000000000",
+  "recipient_wei_expected": "10000000000000",
+  "logs_in_payment_block": {
+   "logs": [
+    {
+     "address": "0xb602905721a273ae520562b96394f6f397f47686",
+     "blockNumber": "0x8fc3466",
+     "data": "0x000000000000000000000000000000000000000000000000000009184e72a000",
+     "logIndex": "0x1",
+     "topics": [
+      "0x035f6e75c72a95350cabcd5914215a5f5a5e96c779308f343cae5da3f13a7f01",
+      "0x000000000000000000000000ccf030b0211c416e4ecc32071d919f30ce848eb6",
+      "0xa7183d788008ace249f87b18e13f637c590b39e6d6a79af534d4a12298ea1b3f"
+     ],
+     "transactionHash": "0xbe92e0c4304422f6827b7344819574539bcb59ac78753b22c09eca7329a120df"
+    }
+   ],
+   "network": "bsc-testnet",
+   "total": 1,
+   "truncated": false
+  },
+  "status": {
+   "exit_ip_masked": "194.x.x.x",
+   "fail_closed": true,
+   "payments_enabled": true,
+   "ready": true,
+   "recent_flows": [],
+   "transport": "nym"
+  }
+ },
+ "audit_routes": {
+  "mixnet": 67
+ },
+ "links": {
+  "deploy": "https://testnet.bscscan.com/tx/0x6afaa7391abba9468f6135df866293f13dfd41095cfa93aefe5b1c820bb385f7",
+  "allow": "https://testnet.bscscan.com/tx/0xe0e33dcbc7e7cec00a8e056861f9c619bc334dc1b94c7542051f8f7f2cd5cf98",
+  "fund": "https://testnet.bscscan.com/tx/0xa29d4e3e4dc65484028b9e2b206d6fa0f8ab539ced2a7100ee5f12e208106234",
+  "agent-gas": "https://testnet.bscscan.com/tx/0xcd94088b2e94101cafcea295379731dd2adc869f4d563ef8b65c938b0964dc75",
+  "payment": "https://testnet.bscscan.com/tx/0xbe92e0c4304422f6827b7344819574539bcb59ac78753b22c09eca7329a120df"
+ }
+}
